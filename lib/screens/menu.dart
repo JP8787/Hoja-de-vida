@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import '../main.dart';
-import 'cursos.dart';
 import 'datos_personales.dart';
 import 'empleos.dart';
 import 'estudios.dart';
+import 'cursos.dart';
 
 class HomeMenuScreen extends StatelessWidget {
   const HomeMenuScreen({super.key});
@@ -12,110 +11,102 @@ class HomeMenuScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Hoja de Vida')),
-      drawer: _buildDrawer(context),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(color: Colors.blue),
+              child: Center(
+                child: Text(
+                  'Menú',
+                  style: TextStyle(fontSize: 24, color: Colors.white),
+                ),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.home),
+              title: Text('Inicio'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.person),
+              title: Text('Panel de Usuario'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => DatosPersonalesScreen()),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.exit_to_app),
+              title: Text('Salir'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
       body: ListView(
         padding: EdgeInsets.all(16),
         children: [
-          _CardTile(
-            title: 'Datos Personales',
-            subtitle: 'Foto, nombre, dirección, contacto',
-            icon: Icons.person,
-            onTap: () => Navigator.pushNamed(context, DatosPersonalesScreen.route),
-          ),
-          _CardTile(
-            title: 'Empleos',
-            subtitle: 'Experiencia laboral',
-            icon: Icons.work,
-            onTap: () => Navigator.pushNamed(context, EmpleosScreen.route),
-          ),
-          _CardTile(
-            title: 'Estudios',
-            subtitle: 'Formación académica',
-            icon: Icons.school,
-            onTap: () => Navigator.pushNamed(context, EstudiosScreen.route),
-          ),
-          _CardTile(
-            title: 'Cursos',
-            subtitle: 'Capacitaciones y talleres',
-            icon: Icons.menu_book,
-            onTap: () => Navigator.pushNamed(context, CursosScreen.route),
-          ),
-        ],
-      ),
-    );
-  }
-
-  
-  Drawer _buildDrawer(BuildContext context) {
-    return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          DrawerHeader(
-            decoration: BoxDecoration(color: HojaDeVidaApp.primary),
-            child: Center(
-              child: Text(
-                'Menú',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
-              ),
-            ),
-          ),
           ListTile(
-            leading: Icon(Icons.home),
-            title: Text('Inicio'),
+            leading: Icon(Icons.person, color: Colors.blue),
+            title: Text('Datos Personales'),
+            subtitle: Text('Información personal y contacto'),
+            trailing: Icon(Icons.arrow_forward_ios),
             onTap: () {
-              Navigator.pop(context);
-             
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => DatosPersonalesScreen()),
+              );
             },
           ),
+          Divider(),
           ListTile(
-            leading: Icon(Icons.person_pin),
-            title: Text('Panel de Usuario'),
+            leading: Icon(Icons.work, color: Colors.blue),
+            title: Text('Empleos'),
+            subtitle: Text('Experiencia laboral'),
+            trailing: Icon(Icons.arrow_forward_ios),
             onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, DatosPersonalesScreen.route);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => EmpleosScreen()),
+              );
             },
           ),
+          Divider(),
           ListTile(
-            leading: Icon(Icons.exit_to_app),
-            title: Text('Salir'),
-            onTap: () => Navigator.pop(context),
+            leading: Icon(Icons.school, color: Colors.blue),
+            title: Text('Estudios'),
+            subtitle: Text('Formación académica'),
+            trailing: Icon(Icons.arrow_forward_ios),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => EstudiosScreen()),
+              );
+            },
+          ),
+          Divider(),
+          ListTile(
+            leading: Icon(Icons.menu_book, color: Colors.blue),
+            title: Text('Cursos'),
+            subtitle: Text('Capacitaciones realizadas'),
+            trailing: Icon(Icons.arrow_forward_ios),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => CursosScreen()),
+              );
+            },
           ),
         ],
-      ),
-    );
-  }
-}
-
-
-class _CardTile extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final VoidCallback onTap;
-  
-  const _CardTile({required this.title, required this.subtitle, required this.icon, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
-        ],
-      ),
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: HojaDeVidaApp.accent,
-          child: Icon(icon, color: Colors.black87),
-        ),
-        title: Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Text(subtitle),
-        trailing: Icon(Icons.chevron_right),
-        onTap: onTap,
       ),
     );
   }
