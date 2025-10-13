@@ -21,7 +21,7 @@ class HojaDeVidaApp extends StatelessWidget {
           centerTitle: true,
         ),
       ),
-      home: HomeMenuScreen(),
+      home: Menu(),
     );
   }
 }

@@ -4,8 +4,8 @@ import 'empleos.dart';
 import 'estudios.dart';
 import 'cursos.dart';
 
-class HomeMenuScreen extends StatelessWidget {
-  const HomeMenuScreen({super.key});
+class Menu extends StatelessWidget {
+  const Menu({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +58,7 @@ class HomeMenuScreen extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.person, color: Colors.blue),
             title: Text('Datos Personales'),
-            subtitle: Text('Información personal y contacto'),
+            subtitle: Text('Informacin personal y contacto'),
             trailing: Icon(Icons.arrow_forward_ios),
             onTap: () {
               Navigator.push(
